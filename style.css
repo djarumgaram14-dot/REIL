@@ -1,0 +1,253 @@
+/* ==================== KEYFRAMES ==================== */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* ==================== ANIMATION CLASSES ==================== */
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Staggered animations for gallery items */
+.gallery-item-pro:nth-child(1) { animation-delay: 0.1s; }
+.gallery-item-pro:nth-child(2) { animation-delay: 0.2s; }
+.gallery-item-pro:nth-child(3) { animation-delay: 0.3s; }
+.gallery-item-pro:nth-child(4) { animation-delay: 0.4s; }
+.gallery-item-pro:nth-child(5) { animation-delay: 0.5s; }
+.gallery-item-pro:nth-child(6) { animation-delay: 0.6s; }
+
+/* Floating elements */
+.floating-element {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Particle system */
+.particle {
+    position: absolute;
+    background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Hover animations */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-glow {
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+}
+
+/* Button animations */
+.btn-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-shimmer:after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(30deg);
+    transition: all 0.6s;
+}
+
+.btn-shimmer:hover:after {
+    left: 130%;
+}
+
+/* Text animations */
+.text-gradient-animate {
+    background-size: 200% auto;
+    animation: gradientShift 3s linear infinite;
+}
+
+/* Loading animation */
+.loading-dots:after {
+    content: '.';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+
+/* Scroll animations */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================== MEDIA QUERIES ==================== */
+@media (max-width: 768px) {
+    :root {
+        --space-xl: 2rem;
+        --space-lg: 1.5rem;
+        --space-md: 1rem;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .hero-title-pro {
+        font-size: 2.5rem;
+    }
+    
+    .hero-stats-pro {
+        gap: var(--space-md);
+    }
+    
+    .stat-item-pro {
+        min-width: 120px;
+        padding: var(--space-sm);
+    }
+    
+    .stat-number-pro {
+        font-size: 2rem;
+    }
+    
+    .gallery-grid-pro {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-grid-pro {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gallery-actions-pro {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-grid-pro {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title-pro {
+        font-size: 2rem;
+    }
+    
+    .navbar-brand-pro .brand-text-pro {
+        font-size: 1.25rem;
+    }
+}
